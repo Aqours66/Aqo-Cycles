@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rentals — Northwind Cycles</title>
+<meta name="description" content="Rent a city, folding, mountain or road bike by the hour, day or week.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap"><a class="logo" href="index.html">Northwind<i>.</i></a><nav aria-label="Main"><a href="index.html">Home</a><a href="bikes.html">Bikes</a><a href="rentals.html" aria-current="page">Rentals</a><a href="service.html">Service</a><a href="tips.html">Tips</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header>
+<main id="main">
+<section><div class="wrap">
+<h1>Rentals</h1><p class="sub">Rent a bike by the hour, day or week. Bring a valid ID, and we set the seat for you.</p>
+<div class="cols">
+  <div><h2 class="h">Rates</h2><table><thead id="ratehead"></thead><tbody id="rates"></tbody></table><p class="note">Prices in ringgit. A refundable deposit of RM50 per bike is taken at pickup.</p></div>
+  <div class="box calc"><h2 class="h">Work out your price</h2>
+    <label><span>Bike type</span><select id="rtype"></select></label>
+    <label><span>How long</span><select id="rdur"></select></label>
+    <label><span>Number of bikes</span><input id="rqty" type="number" min="1" max="6" value="1"></label>
+    <div class="result"><div><small>Rental</small><b id="rtotal"></b></div><div><small>Deposit (refundable)</small><b id="rdeposit"></b></div></div>
+    <a class="btn" href="contact.html" style="margin:1rem 0 0">Ask about availability</a>
+  </div>
+</div></div></section>
+<section class="tint"><div class="wrap"><h2>Route ideas</h2><p class="sub">Three rides close to the shop, for the bike you rent.</p><div class="cards three" id="routes"></div></div></section>
+<section><div class="wrap"><h2 style="margin-bottom:1.5rem">Rental questions</h2>
+  <details><summary>What do I need to bring?</summary><p>A valid ID and the deposit. We provide a helmet and a lock.</p></details>
+  <details><summary>Can I book ahead?</summary><p>Yes, message us with the date and bike type. Walk-ins are welcome when bikes are free.</p></details>
+  <details><summary>What if I get a puncture?</summary><p>Call the shop. We help you fix it, or swap the bike if you are close.</p></details>
+</div></section>
+</main>
+<footer>
+<div class="wrap foot">
+<div><strong>Northwind<i>.</i> Cycles</strong><p>28 Jalan Contoh, Taman Sample, Johor Bahru<br>hello@northwind.example</p></div>
+<div><b>Pages</b><ul><li><a href="index.html">Home</a></li><li><a href="bikes.html">Bikes</a></li><li><a href="rentals.html">Rentals</a></li><li><a href="service.html">Service</a></li><li><a href="tips.html">Tips</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+<div><b>Opening hours</b><p>Mon–Fri 10 am – 7 pm<br>Saturday 10 am – 5 pm<br>Sunday closed</p></div>
+</div>
+<div class="wrap copy">&copy; 2026 Northwind Cycles. Demo project.</div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

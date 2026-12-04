@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Service — Northwind Cycles</title>
+<meta name="description" content="Repair prices and online service booking.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap"><a class="logo" href="index.html">Northwind<i>.</i></a><nav aria-label="Main"><a href="index.html">Home</a><a href="bikes.html">Bikes</a><a href="rentals.html">Rentals</a><a href="service.html" aria-current="page">Service</a><a href="tips.html">Tips</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header>
+<main id="main"><div class="wrap"><section>
+<h1>Service</h1><p class="sub">Prices are for labour. Parts are extra, and we tell you before we fit them.</p>
+<div class="cols">
+  <table><thead><tr><th scope="col">Job</th><th scope="col">Price</th></tr></thead><tbody id="prices"></tbody></table>
+  <div>
+  <form class="box" id="book" novalidate>
+    <h2 style="font-size:1.4rem;margin-bottom:1rem">Book a service</h2>
+    <label><span>Your name</span><input name="name" autocomplete="name"><small class="err" id="e-name"></small></label>
+    <label><span>Phone</span><input name="phone" type="tel" autocomplete="tel"><small class="err" id="e-phone"></small></label>
+    <label><span>Service</span><select name="service" id="service"></select></label>
+    <label><span>Date</span><input name="date" id="date" type="date"><small class="err" id="e-date"></small></label>
+    <button class="btn" type="submit" style="margin:0">Send request</button>
+  </form>
+  <div class="ok" id="done" role="status" hidden></div>
+  <div id="mine"></div>
+  </div>
+</div>
+</section></div></main>
+<footer>
+<div class="wrap foot">
+<div><strong>Northwind<i>.</i> Cycles</strong><p>28 Jalan Contoh, Taman Sample, Johor Bahru<br>hello@northwind.example</p></div>
+<div><b>Pages</b><ul><li><a href="index.html">Home</a></li><li><a href="bikes.html">Bikes</a></li><li><a href="rentals.html">Rentals</a></li><li><a href="service.html">Service</a></li><li><a href="tips.html">Tips</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+<div><b>Opening hours</b><p>Mon–Fri 10 am – 7 pm<br>Saturday 10 am – 5 pm<br>Sunday closed</p></div>
+</div>
+<div class="wrap copy">&copy; 2026 Northwind Cycles. Demo project.</div>
+</footer>
+<script src="script.js"></script></body></html>
