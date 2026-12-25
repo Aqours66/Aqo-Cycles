@@ -13,11 +13,11 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap"><a class="logo" href="index.html">Northwind<i>.</i></a><nav aria-label="Main"><a href="index.html">Home</a><a href="bikes.html" aria-current="page">Bikes</a><a href="rentals.html">Rentals</a><a href="service.html">Service</a><a href="tips.html">Tips</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header>
-<main id="main"><div class="wrap"><section>
+<main id="main"><img class="banner" src="images/bikes.webp" alt=""><div class="wrap"><section>
 <h1>Bikes</h1><p class="sub">Filter by type, set a budget, and sort the list.</p>
 <div class="bar">
   <div><div class="chips" id="chips" role="group" aria-label="Bike type"></div></div>
-  <label>Max price: <span id="capv"></span><input id="cap" type="range" min="500" step="50"></label>
+  <label>Max price: <span id="capv"></span><input id="cap" type="range" min="500" step="1"></label>
   <label>Sort by<select id="sort"><option value="low">Price, low to high</option><option value="high">Price, high to low</option><option value="name">Name</option></select></label>
 </div>
 <p id="count" aria-live="polite"></p>

@@ -1,13 +1,13 @@
 /* Northwind Cycles: shared script. Each page only runs the part it needs. */
 const BIKES = [
-  { name: "Ridge 29", type: "Mountain", price: 2490, gears: 21, note: "Front suspension, 29-inch wheels", color: "#0f6b5c" },
-  { name: "Trailhead", type: "Mountain", price: 3890, gears: 24, note: "Hydraulic disc brakes", color: "#2b4f3a" },
-  { name: "Tarmac Lite", type: "Road", price: 3200, gears: 16, note: "Aluminium frame, drop bars", color: "#c2410c" },
-  { name: "Sprint Pro", type: "Road", price: 4190, gears: 22, note: "Carbon fork, light wheels", color: "#9a3412" },
-  { name: "Commuter 7", type: "City", price: 1290, gears: 7, note: "Mudguards, rack and lights", color: "#1d4e89" },
-  { name: "Kopitiam Step", type: "City", price: 899, gears: 1, note: "Step-through, chain guard", color: "#6b5b95" },
-  { name: "Fold 20", type: "Folding", price: 1750, gears: 6, note: "Folds in 15 seconds", color: "#b45309" },
-  { name: "Fold Mini", type: "Folding", price: 1190, gears: 3, note: "Light, fits under a desk", color: "#0e7490" },
+  { name: "Ridge 29", img: "images/ridge.webp", type: "Mountain", price: 2490, gears: 21, note: "Front suspension, 29-inch wheels", color: "#0f6b5c" },
+  { name: "Trailhead", img: "images/trail.webp", type: "Mountain", price: 3890, gears: 24, note: "Hydraulic disc brakes", color: "#2b4f3a" },
+  { name: "Tarmac Lite", img: "images/tarmac.webp", type: "Road", price: 3200, gears: 16, note: "Aluminium frame, drop bars", color: "#c2410c" },
+  { name: "Sprint Pro", img: "images/sprint.webp", type: "Road", price: 4190, gears: 22, note: "Carbon fork, light wheels", color: "#9a3412" },
+  { name: "Commuter 7", img: "images/commuter.webp", type: "City", price: 1290, gears: 7, note: "Mudguards, rack and lights", color: "#1d4e89" },
+  { name: "Kopitiam Step", img: "images/kopitiam.webp", type: "City", price: 899, gears: 1, note: "Step-through, chain guard", color: "#6b5b95" },
+  { name: "Fold 20", img: "images/fold20.webp", type: "Folding", price: 1750, gears: 6, note: "Folds in 15 seconds", color: "#b45309" },
+  { name: "Fold Mini", img: "images/foldmini.webp", type: "Folding", price: 1190, gears: 3, note: "Light, fits under a desk", color: "#0e7490" },
 ];
 const SERVICES = [
   ["Puncture repair", 15], ["Brake and gear adjustment", 40], ["Wheel truing", 35],
@@ -67,7 +67,7 @@ function bikeSVG(type, c) {
 }
 
 function bikeCard(b, i = 0) {
-  return `<button type="button" class="bike" data-n="${b.name}" style="--i:${i}">${bikeSVG(b.type, b.color)}<div><span class="tag">${b.type}</span><h3>${b.name}</h3><p>${b.note} · ${b.gears} gear${b.gears > 1 ? "s" : ""}</p><b>${rm(b.price)}</b></div></button>`;
+  return `<button type="button" class="bike" data-n="${b.name}" style="--i:${i}"><img src="${b.img}" alt="${b.name}" loading="lazy"><div><span class="tag">${b.type}</span><h3>${b.name}</h3><p>${b.note} · ${b.gears} gear${b.gears > 1 ? "s" : ""}</p><b>${rm(b.price)}</b></div></button>`;
 }
 
 /* Bike details pop-up */
@@ -80,7 +80,7 @@ document.addEventListener("click", (e) => {
   const card = e.target.closest(".bike[data-n]");
   if (!card) return;
   const b = BIKES.find((x) => x.name === card.dataset.n), sp = SPEC[b.type];
-  dlg.innerHTML = `<form method="dialog"><button class="x" aria-label="Close">&times;</button></form>${bikeSVG(b.type, b.color)}
+  dlg.innerHTML = `<form method="dialog"><button class="x" aria-label="Close">&times;</button></form><img src="${b.img}" alt="${b.name}" loading="lazy">
     <div class="dbody"><span class="tag">${b.type}</span><h2>${b.name}</h2><p>${b.note}</p>
     <dl class="specs"><dt>Price</dt><dd>${rm(b.price)}</dd><dt>Gears</dt><dd>${b.gears}</dd><dt>Frame</dt><dd>${sp.frame}</dd><dt>Brakes</dt><dd>${sp.brakes}</dd><dt>Tyres</dt><dd>${sp.tyres}</dd><dt>Best for</dt><dd>${sp.ride}</dd></dl>
     <a class="btn" href="contact.html?bike=${encodeURIComponent(b.name)}" style="margin:0">Ask about this bike</a></div>`;
